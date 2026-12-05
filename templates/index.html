@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Criticality Automation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Gemini Criticality Automation</h1>
+
+        <p class="subtitle">
+            AI-powered analysis of task criticality using Gemini LLM
+        </p>
+
+        <form method="POST">
+
+            <h2>Select Task Criticality</h2>
+
+            <div>
+                <button type="button" class="criticality-btn"
+                        onclick="selectLevel('Low', this)">
+                    Low Criticality
+                </button>
+
+                <button type="button" class="criticality-btn"
+                        onclick="selectLevel('Medium', this)">
+                    Medium Criticality
+                </button>
+
+                <button type="button" class="criticality-btn"
+                        onclick="selectLevel('High', this)">
+                    High Criticality
+                </button>
+            </div>
+
+            <input type="hidden" name="level" id="level">
+
+            <h2>Enter Your Task</h2>
+
+            <textarea name="task" id="task"
+                      placeholder="Describe your task here..."
+                      required></textarea>
+
+            <button type="submit" class="analyze-btn">
+                Analyze Task
+            </button>
+
+        </form>
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if result %}
+            <div class="result">
+                <h2>Gemini AI Analysis</h2>
+                <div class="result-content">{{ result }}</div>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <script>
+        function selectLevel(level, button) {
+            document.getElementById("level").value = level;
+
+            document.querySelectorAll(".criticality-btn").forEach(btn => {
+                btn.style.background = "#4f46e5";
+            });
+
+            button.style.background = "#059669";
+        }
+    </script>
+
+</body>
+</html>
